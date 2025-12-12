@@ -29,6 +29,16 @@ services:
     volumes:
       - ./config/app_admin.properties:/app/app_admin.properties
 
+  # 添加redis 先做備用
+  hov_redis:
+    image: redis:7-alpine
+    container_name: hov_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    environment:
+      - REDIS_PASSWORD=${redis_pwd}
+
   #創建nginx 服務
   hov_ngx:
     image: nginx:1.21.0-alpine
