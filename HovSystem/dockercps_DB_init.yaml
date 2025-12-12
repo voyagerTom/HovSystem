@@ -23,7 +23,7 @@ services:
       psql -U ${db_user} -d ${db_name} -f /db/init.sql &&
       wait
       "
-
+  #
   #創建DB UI介面
   pgadmin:
     image: dpage/pgadmin4:7
